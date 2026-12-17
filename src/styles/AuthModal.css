@@ -1,0 +1,885 @@
+
+/* ========================================
+   AUTHENTICATION OVERLAY
+======================================== */
+
+.auth-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 24px;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+/* Screen 3a - Figma Frame 1
+   White: 80%
+   Background blur: 4px
+*/
+
+.auth-overlay--light {
+  background-color: rgba(255, 255, 255, 0.8);
+
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+/* Screen 3b / 3c
+   White: 50%
+   Background blur: 18.6px
+*/
+
+.auth-overlay--blurred {
+  background-color: rgba(255, 255, 255, 0.5);
+
+  backdrop-filter: blur(18.6px);
+  -webkit-backdrop-filter: blur(18.6px);
+}
+
+/* ========================================
+   AUTHENTICATION CARD
+======================================== */
+
+.auth-card {
+  width: 560px;
+  max-width: 100%;
+  max-height: calc(100dvh - 48px);
+
+  flex-shrink: 0;
+  overflow-y: auto;
+
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  border-radius: 24px;
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+
+  color: #1a1a1a;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.auth-card *,
+.auth-card *::before,
+.auth-card *::after {
+  box-sizing: border-box;
+}
+
+.auth-card:focus {
+  outline: none;
+}
+
+.auth-card button,
+.auth-card input {
+  font-family: inherit;
+}
+
+.auth-card button {
+  cursor: pointer;
+}
+
+.auth-card button:disabled {
+  cursor: not-allowed;
+}
+
+.auth-card button:focus-visible {
+  outline: 2px solid #777777;
+  outline-offset: 3px;
+}
+
+/* ========================================
+   SECTION A
+======================================== */
+
+.auth-section-a {
+  padding: 48px 48px 32px;
+}
+
+/* Brand placeholder */
+
+.auth-brand-mark {
+  width: 72px;
+  height: 72px;
+
+  margin: 0 auto 24px;
+
+  border-radius: 50%;
+
+  background-color: #ffffff;
+
+  background-image: conic-gradient(
+    #eeeeee 25%,
+    #ffffff 0 50%,
+    #eeeeee 0 75%,
+    #ffffff 0
+  );
+
+  background-size: 8px 8px;
+}
+
+/* ========================================
+   HEADING GROUP
+======================================== */
+
+.auth-heading-group {
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+.auth-heading-group h2 {
+  margin: 0 0 10px;
+
+  color: #1a1a1a;
+
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.auth-heading-group p {
+  margin: 0;
+
+  color: #555555;
+
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* ========================================
+   EMAIL / MOBILE FORM
+======================================== */
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.auth-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+}
+
+.auth-label-row label {
+  color: #1a1a1a;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.auth-method-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+  padding: 0;
+
+  border: none;
+  background: transparent;
+
+  color: #444444;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.auth-method-toggle:hover {
+  color: #111111;
+}
+
+/* ========================================
+   INPUT FIELDS
+======================================== */
+
+.auth-input {
+  display: block;
+
+  width: 100%;
+  height: 56px;
+
+  padding: 0 16px;
+
+  border: 1px solid #dddddd;
+  border-radius: 8px;
+
+  outline: none;
+  background: #ffffff;
+
+  color: #1a1a1a;
+  font-size: 16px;
+  font-weight: 400;
+
+  transition: border-color 0.15s ease;
+}
+
+.auth-input::placeholder {
+  color: #808080;
+  opacity: 1;
+}
+
+.auth-input:focus {
+  border-color: #888888;
+}
+
+/* Prevent browser autofill from changing
+   the Figma input background color */
+
+.auth-input:-webkit-autofill,
+.auth-input:-webkit-autofill:hover,
+.auth-input:-webkit-autofill:focus {
+  -webkit-box-shadow:
+    0 0 0 1000px #ffffff inset !important;
+
+  -webkit-text-fill-color: #1a1a1a !important;
+  caret-color: #1a1a1a;
+}
+
+/* ========================================
+   MOBILE NUMBER FIELD
+======================================== */
+
+.auth-phone-field {
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+
+  border: 1px solid #dddddd;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.auth-phone-field:focus-within {
+  border-color: #888888;
+}
+
+.auth-country-code {
+  padding: 0 16px;
+
+  border-right: 1px solid #dddddd;
+
+  color: #333333;
+  font-size: 16px;
+
+  white-space: nowrap;
+}
+
+.auth-phone-field .auth-input {
+  min-width: 0;
+  border: none;
+  background: transparent;
+}
+
+/* ========================================
+   PRIMARY BUTTON
+======================================== */
+
+.auth-primary-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 48px;
+
+  padding: 12px 16px;
+
+  border: none;
+  border-radius: 8px;
+
+  background: #191919;
+  color: #ffffff;
+
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.auth-primary-button:not(:disabled):hover {
+  background: #333333;
+}
+
+.auth-primary-button:disabled {
+  background: #e5e5e5;
+  color: #a0a0a0;
+}
+
+/* ========================================
+   DIVIDER
+======================================== */
+
+.auth-divider {
+  width: 100%;
+  height: 1px;
+
+  background: #e5e5e5;
+}
+
+/* ========================================
+   SECTION B - SOCIAL LOGIN
+======================================== */
+
+.auth-section-b {
+  display: flex;
+  flex-direction: column;
+
+  gap: 12px;
+  padding: 32px 48px 48px;
+}
+
+.auth-social-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  width: 100%;
+  min-height: 42px;
+
+  padding: 10px 16px;
+
+  border: 1px solid #e1e1e1;
+  border-radius: 12px;
+
+  background: #f8f8f7;
+  color: #1a1a1a;
+
+  font-size: 16px;
+  font-weight: 500;
+
+  transition: background-color 0.15s ease;
+}
+
+.auth-social-button:hover {
+  background: #eeeeee;
+}
+
+.auth-social-button svg {
+  flex-shrink: 0;
+}
+
+/* ========================================
+   SCREEN 3b / 3c - PASSWORD CARD
+======================================== */
+
+.auth-password-card {
+  width: 560px;
+  border-radius: 20px;
+}
+
+.auth-password-section {
+  display: flex;
+  flex-direction: column;
+
+  padding: 48px;
+  gap: 24px;
+}
+
+/* ========================================
+   BACK BUTTON
+======================================== */
+
+.auth-back-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  align-self: flex-start;
+
+  padding: 0;
+
+  border: none;
+  background: transparent;
+
+  color: #777777;
+}
+
+.auth-back-button:hover {
+  color: #1a1a1a;
+}
+
+/* ========================================
+   EMAIL PREVIEW AND EDIT
+======================================== */
+
+.auth-email-preview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 16px;
+  min-height: 56px;
+
+  padding: 16px;
+
+  border-radius: 4px;
+  background: #efeeeb;
+
+  color: #444444;
+  font-size: 14px;
+}
+
+.auth-email-preview span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.auth-edit-button {
+  flex-shrink: 0;
+
+  padding: 0;
+
+  border: none;
+  background: transparent;
+
+  color: #1a1a1a;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.auth-edit-button:hover {
+  text-decoration: underline;
+}
+
+/* ========================================
+   PASSWORD HEADING
+======================================== */
+
+.auth-password-heading {
+  text-align: left;
+}
+
+.auth-password-heading h2 {
+  margin: 0 0 8px;
+
+  color: #1a1a1a;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.auth-password-heading p {
+  margin: 0;
+
+  color: #666666;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ========================================
+   PASSWORD FORM
+======================================== */
+
+.auth-password-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.auth-password-field {
+  position: relative;
+  width: 100%;
+}
+
+.auth-password-field .auth-input {
+  padding-right: 48px;
+}
+
+.auth-password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 16px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transform: translateY(-50%);
+
+  padding: 4px;
+
+  border: none;
+  background: transparent;
+  color: #777777;
+}
+
+.auth-password-toggle:hover {
+  color: #1a1a1a;
+}
+
+/* ========================================
+   FORGOT PASSWORD
+======================================== */
+
+.auth-forgot-password {
+  align-self: flex-end;
+
+  padding: 0;
+
+  border: none;
+  background: transparent;
+
+  color: #1a1a1a;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.auth-forgot-password:hover {
+  text-decoration: underline;
+}
+
+/* ========================================
+   PASSWORD REQUIREMENTS
+======================================== */
+
+.auth-password-hint {
+  margin: 0;
+
+  color: #777777;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.auth-password-form .auth-primary-button {
+  margin-top: 12px;
+}
+
+/* ========================================
+   FORM STATUS MESSAGE
+======================================== */
+
+.auth-message {
+  margin: 12px 0 0;
+
+  color: #666666;
+  font-size: 13px;
+  line-height: 1.5;
+
+  text-align: center;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 600px) {
+  .auth-overlay {
+    padding: 16px;
+  }
+
+  .auth-card {
+    width: 100%;
+    max-height: calc(100dvh - 32px);
+    border-radius: 20px;
+  }
+
+  .auth-section-a {
+    padding: 32px 24px 24px;
+  }
+
+  .auth-section-b {
+    padding: 24px;
+  }
+
+  .auth-brand-mark {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 20px;
+  }
+
+  .auth-heading-group {
+    margin-bottom: 24px;
+  }
+
+  .auth-heading-group h2 {
+    font-size: 20px;
+  }
+
+  .auth-heading-group p {
+    font-size: 14px;
+  }
+
+  .auth-label-row label,
+  .auth-method-toggle {
+    font-size: 14px;
+  }
+
+  .auth-method-toggle {
+    gap: 6px;
+  }
+
+  .auth-form {
+    gap: 20px;
+  }
+
+  .auth-input {
+    height: 52px;
+  }
+
+  .auth-password-section {
+    padding: 32px 24px;
+    gap: 20px;
+  }
+
+  .auth-social-button {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 360px) {
+  .auth-section-a,
+  .auth-section-b,
+  .auth-password-section {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .auth-method-toggle {
+    font-size: 12px;
+  }
+}
+/* ========================================
+   SCREEN 3f - PROFILE CREATION WRAPPER
+   Figma: 440 x 602px
+======================================== */
+
+.auth-profile-wrapper {
+  width: 440px;
+  max-width: 100%;
+  max-height: calc(100dvh - 48px);
+
+  flex-shrink: 0;
+
+  overflow-y: auto;
+
+  padding: 0;
+  margin: 0;
+
+  background: transparent;
+  border: none;
+  border-radius: 16px;
+  box-shadow: none;
+
+  box-sizing: border-box;
+}
+
+.auth-profile-wrapper:focus {
+  outline: none;
+}
+
+.auth-profile-wrapper .profile-completion-card {
+  width: 100%;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 600px) {
+  .auth-profile-wrapper {
+    width: 100%;
+    max-height: calc(100dvh - 32px);
+  }
+}
+
+/* Forgot password / check inbox */
+.auth-recovery-section .auth-password-heading p {
+  overflow-wrap: anywhere;
+}
+.auth-resend-row {
+  margin: 0;
+  color: #777777;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.auth-resend-link {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #666666;
+  font-size: inherit;
+  text-decoration: underline;
+}
+.auth-recovery-section .auth-message {
+  margin: 0;
+  text-align: left;
+}
+
+/* SCREEN 3e - OTP VERIFICATION */
+.auth-card.auth-otp-card {
+  width: 560px;
+  border: 1px solid #E2E0E6;
+  border-radius: 24px;
+}
+.auth-otp-section {
+  display: flex;
+  flex-direction: column;
+  padding: 48px;
+  gap: 24px;
+}
+.auth-otp-section .auth-back-button {
+  width: 16px;
+  height: 16px;
+}
+.auth-otp-section .auth-back-button svg {
+  width: 16px;
+  height: 16px;
+}
+.auth-otp-heading h2,
+.auth-otp-section .auth-password-heading h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 22px;
+  color: #353241;
+}
+.auth-otp-heading p,
+.auth-otp-section .auth-password-heading p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: #666;
+}
+.auth-otp-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin: 0;
+}
+.auth-otp-inputs {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  height: 56px;
+  gap: 0;
+}
+.auth-otp-inputs .auth-otp-input {
+  box-sizing: border-box;
+  flex: 0 0 56px;
+  width: 56px;
+  min-width: 0;
+  max-width: 56px;
+  height: 56px;
+  padding: 0;
+  margin: 0;
+  background: #FFFFFF;
+  border: 1px solid #E2E0E6;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 20px;
+  font-weight: 500;
+  color: #353241;
+  text-align: center;
+  outline: none;
+  box-shadow: none;
+  appearance: none;
+}
+.auth-otp-inputs .auth-otp-input:focus {
+  border-color: #353241;
+}
+.auth-otp-inputs .auth-otp-input.error,
+.auth-otp-inputs .auth-otp-input[aria-invalid="true"] {
+  border-color: #DC2626;
+}
+.auth-otp-resend,
+.auth-otp-resend-row,
+.auth-otp-section .auth-resend-row {
+  margin: 0;
+  text-align: center;
+  font-size: 12px;
+  line-height: 20px;
+  color: #666;
+}
+.auth-otp-resend button,
+.auth-otp-resend-row button,
+.auth-otp-resend-link {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  font: inherit;
+  color: #353241;
+  text-decoration: underline;
+}
+.auth-otp-section .auth-primary-button {
+  height: 48px;
+  min-height: 48px;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  background: #18181B;
+}
+.auth-otp-section .auth-primary-button:disabled {
+  background: #E5E5E8;
+  color: #999;
+}
+.auth-otp-error {
+  margin: 0;
+  color: #DC2626;
+  font-size: 12px;
+  text-align: center;
+}
+@media (max-width: 600px) {
+  .auth-card.auth-otp-card { width: 100%; }
+  .auth-otp-section { padding: 32px 24px; }
+  .auth-otp-inputs { gap: 8px; height: auto; }
+  .auth-otp-inputs .auth-otp-input {
+    flex: 0 1 56px;
+    width: calc((100% - 40px) / 6);
+    height: auto;
+    aspect-ratio: 1;
+    font-size: 18px;
+  }
+}
+@media (max-width: 360px) {
+  .auth-otp-section { padding: 24px 18px; }
+}
+
+/* Weak password fallback */
+.auth-password-field .auth-input.auth-input-error,
+.auth-password-field .auth-input.auth-input-error:focus {
+  border-color: #9C2226;
+  box-shadow: none;
+}
+.auth-password-hint.auth-password-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  color: #9C2226;
+  font-size: 12px;
+  font-weight: 400;
+}
+.auth-password-error svg { flex-shrink: 0; }
+
+/* Incorrect OTP fallback */
+.auth-otp-inputs .auth-otp-input[aria-invalid="true"] {
+  border-color: #9C2226;
+  color: #9C2226;
+}
+.auth-otp-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  color: #9C2226;
+  font-size: 12px;
+  font-weight: 400;
+  text-align: left;
+}
+.auth-otp-error svg { flex-shrink: 0; }
+
+/* Invalid email fallback */
+.auth-form .auth-input.auth-input-error,
+.auth-form .auth-input.auth-input-error:focus { border-color: #9C2226; box-shadow: none; }
+.auth-email-error { display: flex; align-items: flex-start; gap: 4px; margin: -12px 0 0; color: #9C2226; font-size: 12px; font-weight: 400; }
+.auth-email-error svg { flex-shrink: 0; }

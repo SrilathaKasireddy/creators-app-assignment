@@ -1,0 +1,24 @@
+{
+  "name": "creators-login",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource/dm-sans": "^5.3.1",
+    "@fontsource/figtree": "^5.3.1",
+    "@fontsource/geist": "^5.3.1",
+    "@fontsource/urbanist": "^5.3.1",
+    "@vitejs/plugin-react": "latest",
+    "lucide-react": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "react-easy-crop": "^6.2.5",
+    "react-icons": "^5.7.0",
+    "vite": "latest"
+  }
+}

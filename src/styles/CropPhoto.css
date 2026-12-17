@@ -1,0 +1,236 @@
+
+/* ========================================
+   CROP PHOTO CARD
+======================================== */
+
+.crop-photo-card {
+  box-sizing: border-box;
+  width: 440px;
+  max-width: 100%;
+  padding: 32px;
+
+  border-radius: 20px;
+  background: #ffffff;
+
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  font-family: "Inter", sans-serif;
+}
+
+/* ========================================
+   TITLE AND SUBTITLE
+======================================== */
+
+.crop-photo-title {
+  margin: 0;
+
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 29px;
+
+  color: #353241;
+  text-align: center;
+}
+
+.crop-photo-subtitle {
+  margin: 0;
+
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 17px;
+
+  color: #5f5f69;
+  text-align: center;
+}
+
+/* ========================================
+   NORMAL IMAGE PREVIEW
+======================================== */
+
+.crop-photo-preview {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+
+  border-radius: 12px;
+  overflow: hidden;
+
+  background: #e5e5e5;
+}
+
+.crop-photo-preview .reactEasyCrop_Container {
+  border-radius: 12px;
+}
+
+/* ========================================
+   ZOOM SLIDER
+======================================== */
+
+.crop-zoom-slider {
+  display: flex;
+  align-items: center;
+
+  gap: 16px;
+  height: 16px;
+
+  color: #5f5f69;
+}
+
+.crop-zoom-slider svg {
+  flex-shrink: 0;
+}
+
+.crop-zoom-slider input[type="range"] {
+  appearance: none;
+  -webkit-appearance: none;
+
+  flex: 1;
+  min-width: 0;
+  height: 4px;
+
+  border-radius: 10px;
+  background: #d9d9d9;
+
+  cursor: pointer;
+  padding: 0;
+  margin: 0;
+}
+
+.crop-zoom-slider input::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+
+  width: 18px;
+  height: 18px;
+
+  background: #d0d0d0;
+  border-radius: 50%;
+  border: none;
+
+  cursor: grab;
+}
+
+.crop-zoom-slider input::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+
+  background: #d0d0d0;
+  border-radius: 50%;
+  border: none;
+}
+
+/* ========================================
+   UPLOAD FAILED FALLBACK STATE
+======================================== */
+
+.crop-failed-preview {
+  box-sizing: border-box;
+
+  width: 100%;
+  aspect-ratio: 1 / 1;
+
+  background: #efeeeb;
+  border-radius: 12px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+}
+
+.crop-failed-icon {
+  width: 56px;
+  height: 56px;
+
+  background: #ffffff;
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #353241;
+}
+
+.crop-failed-message {
+  margin: 0;
+
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 17px;
+
+  color: #353241;
+  text-align: center;
+}
+
+/* ========================================
+   ACTION BUTTONS
+======================================== */
+
+.crop-photo-actions {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+  width: 100%;
+}
+
+.crop-cancel-button,
+.crop-save-button {
+  height: 48px;
+
+  border: none;
+  border-radius: 8px;
+
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 500;
+
+  cursor: pointer;
+}
+
+.crop-cancel-button {
+  flex: 1;
+
+  background: transparent;
+  color: #5f5f69;
+}
+
+.crop-save-button {
+  flex: 1.3;
+
+  background: #191919;
+  color: #ffffff;
+}
+
+.crop-save-button:hover:not(:disabled) {
+  background: #303030;
+}
+
+.crop-save-button:disabled,
+.crop-cancel-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 480px) {
+  .crop-photo-card {
+    padding: 24px;
+    gap: 16px;
+  }
+
+  .crop-failed-icon {
+    width: 48px;
+    height: 48px;
+  }
+}

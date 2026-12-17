@@ -1,0 +1,120 @@
+.cn-toast,
+.cn-lobby {
+  font-family: Inter, Arial, sans-serif;
+  color: #18181b;
+  background: #fff;
+  border: 1px solid #e2e0e6;
+  border-radius: 16px;
+  box-sizing: border-box;
+}
+.cn-toast {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  width: 360px;
+  max-width: calc(100vw - 32px);
+  padding: 16px;
+  z-index: 80;
+  box-shadow: 0 12px 28px #0002;
+}
+.cn-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding-right: 16px;
+}
+.cn-avatar {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #f5f6f9;
+  font-size: 13px;
+  font-weight: 600;
+}
+.cn-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  color: #71717a;
+  margin-bottom: 4px;
+}
+.cn-live-label {
+  color: #d94346;
+}
+.cn-content strong {
+  display: block;
+  font-size: 14px;
+  line-height: 1.35;
+}
+.cn-content p {
+  font-size: 11px;
+  color: #71717a;
+  margin: 4px 0 0;
+}
+.cn-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: none;
+  border: 0;
+  color: #999;
+  cursor: pointer;
+}
+.cn-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+.cn-actions button,
+.cn-lobby button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: 1;
+  border: 1px solid #e2e0e6;
+  border-radius: 8px;
+  background: #fff;
+  color: #18181b;
+  min-height: 34px;
+  font:
+    600 11px Inter,
+    Arial,
+    sans-serif;
+  cursor: pointer;
+}
+.cn-actions .cn-dark {
+  background: #18181b;
+  color: white;
+  border-color: #18181b;
+}
+.cn-actions .cn-red {
+  background: #d94346;
+  color: white;
+  border-color: #d94346;
+}
+.cn-overlay {
+  position: fixed;
+  inset: 0;
+  background: #0006;
+  display: grid;
+  place-items: center;
+  z-index: 150;
+  padding: 20px;
+}
+.cn-lobby {
+  width: min(440px, 100%);
+  padding: 24px;
+}
+.cn-lobby h2 {
+  margin-top: 0;
+}
+.cn-lobby p {
+  font-size: 14px;
+}
+.cn-lobby button {
+  padding: 8px 16px;
+}

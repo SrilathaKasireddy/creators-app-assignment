@@ -1,0 +1,326 @@
+
+/* ========================================
+   PROFILE CREATION CARD
+======================================== */
+
+.profile-creation-card {
+  box-sizing: border-box;
+  width: 440px;
+  max-width: 100%;
+  padding: 48px 40px;
+
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  border-radius: 16px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  font-family: "Inter", sans-serif;
+}
+
+/* ========================================
+   TITLE AND SUBTITLE
+======================================== */
+
+.profile-title {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 34px;
+  color: #353241;
+  text-align: center;
+}
+
+.profile-subtitle {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 17px;
+  color: #5f5f69;
+  text-align: center;
+}
+
+/* ========================================
+   AVATAR SECTION
+======================================== */
+
+.profile-avatar-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.profile-avatar {
+  position: relative;
+
+  box-sizing: border-box;
+
+  width: 90px;
+  height: 90px;
+
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: #d9d9d9;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #808080;
+}
+
+/* ========================================
+   AVATAR ERROR STATE
+======================================== */
+
+.profile-avatar-error {
+  border: 1px solid #9c2226;
+}
+
+/* ========================================
+   UPLOADED PROFILE IMAGE
+======================================== */
+
+.profile-avatar-image {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* ========================================
+   ADD PHOTO BUTTON
+======================================== */
+
+.profile-avatar-add {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+
+  width: 24px;
+  height: 24px;
+
+  border: 1px solid #ffffff;
+  border-radius: 50%;
+
+  background: #353241;
+  color: #ffffff;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+  cursor: pointer;
+}
+
+/* ========================================
+   REPLACE PHOTO
+======================================== */
+
+.profile-replace-photo {
+  border: none;
+  background: transparent;
+  padding: 0;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 17px;
+
+  color: #5f5f69;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ========================================
+   PHOTO ERROR MESSAGE
+   FIGMA TEXT COLOR: #9C2226
+======================================== */
+
+.profile-photo-error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 4px;
+  margin: 0;
+
+  max-width: 100%;
+
+  font-family: "Inter", sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 100%;
+  letter-spacing: 0;
+
+  color: #9c2226;
+  text-align: center;
+}
+
+.profile-photo-error svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.profile-photo-error span {
+  overflow-wrap: anywhere;
+}
+
+/* ========================================
+   FIRST NAME AND LAST NAME
+======================================== */
+
+.profile-name-row {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr) minmax(0, 1fr);
+
+  gap: 12px;
+  width: 100%;
+}
+
+/* ========================================
+   FORM FIELDS
+======================================== */
+
+.profile-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.profile-field label {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 16px;
+  color: #5f5f69;
+}
+
+.profile-field input {
+  box-sizing: border-box;
+
+  width: 100%;
+  height: 56px;
+  padding: 0 16px;
+
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  background: #ffffff;
+
+  font-family: inherit;
+  font-size: 16px;
+  color: #353241;
+
+  outline: none;
+}
+
+.profile-field input::placeholder {
+  color: #9a9a9a;
+}
+
+.profile-field input:focus {
+  border-color: #353241;
+}
+
+/* ========================================
+   BROWSER AUTOFILL
+======================================== */
+
+.profile-field input:-webkit-autofill,
+.profile-field input:-webkit-autofill:hover,
+.profile-field input:-webkit-autofill:focus {
+  -webkit-box-shadow:
+    0 0 0 1000px #ffffff inset !important;
+
+  -webkit-text-fill-color: #353241 !important;
+
+  caret-color: #353241;
+}
+
+/* ========================================
+   CREATOR WEBSITE URL
+======================================== */
+
+.profile-url {
+  margin: 0;
+
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 15px;
+
+  color: #6c6c77;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+/* ========================================
+   CONTINUE BUTTON
+======================================== */
+
+.profile-continue-button {
+  width: 100%;
+  height: 48px;
+
+  border: none;
+  border-radius: 8px;
+
+  background: #191919;
+  color: #ffffff;
+
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+/* Valid profile */
+
+.profile-continue-purple {
+  background: #592eff;
+}
+
+.profile-continue-purple:hover:not(:disabled) {
+  background: #4822dc;
+}
+
+/* Default disabled state */
+
+.profile-continue-button:disabled {
+  background: #e0e0e0;
+  color: #a0a0a0;
+  cursor: not-allowed;
+}
+
+/* Figma photo warning disabled state */
+
+.profile-continue-button.profile-continue-error:disabled {
+  background: #929198;
+  color: #ffffff;
+  cursor: not-allowed;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 480px) {
+  .profile-creation-card {
+    padding: 32px 24px;
+    gap: 20px;
+  }
+
+  .profile-title {
+    font-size: 24px;
+  }
+
+  .profile-field input {
+    padding: 0 12px;
+  }
+}

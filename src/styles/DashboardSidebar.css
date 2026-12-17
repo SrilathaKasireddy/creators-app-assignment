@@ -1,0 +1,329 @@
+.dashboard-sidebar,
+.dashboard-sidebar * {
+  box-sizing: border-box;
+}
+
+.dashboard-sidebar {
+  width: 266px;
+  flex: 0 0 266px;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  overflow-y: auto;
+
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  padding: 24px 20px;
+  background: #f5f6f9;
+  border: 1px solid #f0eeeb;
+
+  font-family: "Inter", sans-serif;
+  color: #18171d;
+}
+
+.dashboard-sidebar button {
+  font-family: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.dashboard-sidebar button:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+/* Logo */
+
+.ds-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+  height: 24px;
+  flex-shrink: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.ds-logo-symbol {
+  width: 24px;
+  height: 24px;
+  background: #18171d;
+  border-radius: 7px;
+}
+
+/* Website */
+
+.ds-website-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ds-section-label {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 16px;
+  color: #77767e;
+}
+
+.ds-website-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  width: 100%;
+  height: 56px;
+  padding: 10px;
+
+  background: #ffffff;
+  border: 1px solid #e2e0e6;
+  border-radius: 12px;
+  text-align: left;
+}
+
+.ds-avatar {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #29292b;
+  color: #ffffff;
+  border-radius: 50%;
+
+  font-size: 11px;
+  font-weight: 500;
+  overflow: hidden;
+}
+
+.ds-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ds-website-url {
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Navigation */
+
+.ds-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.ds-nav-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ds-nav-group .ds-section-label {
+  padding-left: 10px;
+}
+
+.ds-nav-items {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ds-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  width: 100%;
+  min-height: 42px;
+  padding: 10px;
+
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+
+  text-align: left;
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.ds-nav-item svg {
+  flex-shrink: 0;
+  color: #55545c;
+}
+
+.ds-nav-item:not(:disabled):hover {
+  background: #ebecef;
+}
+
+.ds-nav-item.ds-nav-active {
+  background: #ffffff;
+  border-color: #e2e0e6;
+}
+
+.ds-nav-count {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-left: auto;
+  width: 18px;
+  height: 18px;
+
+  border-radius: 50%;
+  background: #df4b55;
+  color: #ffffff;
+
+  font-size: 10px;
+  font-weight: 500;
+}
+
+/* Account */
+
+.ds-account-block {
+  margin-top: auto;
+  width: 100%;
+  min-height: 63px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  padding: 9px 10px;
+  border: 1px solid #e2e0e6;
+  border-radius: 12px;
+  background: #ffffff;
+  text-align: left;
+}
+
+.ds-account-details {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ds-account-name {
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ds-account-email {
+  font-size: 10px;
+  color: #85848b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ds-account-block > svg {
+  flex-shrink: 0;
+  color: #77767e;
+}
+
+/* Keyboard accessibility */
+
+.dashboard-sidebar button:focus-visible {
+  outline: 2px solid #592eff;
+  outline-offset: 2px;
+}
+
+/* Responsive */
+
+@media (max-width: 760px) {
+  .dashboard-sidebar {
+    width: 76px;
+    flex-basis: 76px;
+    padding: 20px 12px;
+  }
+
+  .ds-logo {
+    margin: 0 auto;
+  }
+
+  .ds-logo > span:last-child,
+  .ds-section-label,
+  .ds-website-url,
+  .ds-website-link > svg,
+  .ds-nav-item > span,
+  .ds-account-details,
+  .ds-account-block > svg {
+    display: none;
+  }
+
+  .ds-website-link,
+  .ds-nav-item,
+  .ds-account-block {
+    justify-content: center;
+    padding: 8px;
+  }
+}
+/* Keep sidebar account visible */
+
+.dashboard-sidebar {
+  height: 100dvh;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.ds-navigation {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.ds-navigation::-webkit-scrollbar {
+  display: none;
+}
+
+.ds-account-block {
+  margin-top: auto;
+  flex-shrink: 0;
+}
+
+/* Compact spacing for shorter laptop screens */
+
+@media (max-height: 900px) {
+  .dashboard-sidebar {
+    gap: 14px;
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+
+  .ds-navigation {
+    gap: 14px;
+  }
+
+  .ds-nav-group {
+    gap: 4px;
+  }
+
+  .ds-nav-item {
+    min-height: 36px;
+    padding: 7px 10px;
+  }
+
+  .ds-website-section {
+    gap: 8px;
+  }
+}

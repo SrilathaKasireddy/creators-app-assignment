@@ -1,0 +1,400 @@
+.website-preview-browser {
+  width: 100%;
+  min-width: 0;
+  background: #ffffff;
+  border: 1px solid #e2e0e6;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.07);
+  overflow: hidden;
+  color: #353241;
+}
+
+.wp-browser-chrome {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  background: #efeeeb;
+}
+
+.wp-browser-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.wp-browser-dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #cecece;
+}
+
+.wp-browser-address {
+  padding: 5px 14px;
+  background: #ffffff;
+  border-radius: 20px;
+  font-size: 12px;
+  color: #777777;
+}
+
+.wp-browser-viewport {
+  height: 714px;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+
+.wp-site {
+  min-width: 700px;
+  min-height: 700px;
+  background: #ffffff;
+  font-size: 10px;
+}
+
+.wp-site button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.wp-site h3,
+.wp-site h4,
+.wp-site p {
+  margin: 0;
+}
+
+.wp-navigation {
+  height: 44px;
+  padding: 0 20px;
+  border-bottom: 1px solid #efefef;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.wp-nav-links,
+.wp-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.wp-nav-links button {
+  padding: 4px 0;
+  border: none;
+  background: transparent;
+  color: #666666;
+  font-size: 10px;
+}
+
+.wp-nav-links button.active {
+  border-bottom: 1px solid #353241;
+  color: #353241;
+}
+
+.wp-accent-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--website-accent);
+  color: #ffffff;
+  border-radius: 5px;
+  padding: 8px 12px;
+  font-size: 10px;
+  font-weight: 400;
+  transition: background-color 150ms ease;
+}
+
+.wp-site-layout {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.25fr)
+    minmax(0, 1.8fr)
+    minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+  padding: 24px 40px;
+}
+
+.wp-profile-column,
+.wp-feed-column,
+.wp-membership-column {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.wp-profile-card {
+  background: #efeeeb;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.wp-cover-image {
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #d4d2ce;
+  color: #888888;
+  border-radius: 12px;
+}
+
+.wp-avatar {
+  position: relative;
+  width: 58px;
+  height: 58px;
+  margin: -28px auto 6px;
+  border: 3px solid var(--website-accent);
+  border-radius: 50%;
+  background: #dddddd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.wp-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.wp-profile-details {
+  padding: 0 12px 12px;
+  text-align: center;
+}
+
+.wp-profile-details h3 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 13px;
+}
+
+.wp-profile-details p {
+  margin-top: 8px;
+  font-size: 9px;
+  line-height: 13px;
+  color: #666666;
+}
+
+.wp-profile-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.wp-profile-actions > span {
+  flex: 1;
+  padding: 8px 4px;
+  font-size: 9px;
+}
+
+.wp-secondary-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: #ffffff;
+  border-radius: 5px;
+  color: #353241;
+}
+
+.wp-highlights {
+  padding: 12px;
+  background: #efeeeb;
+  border-radius: 10px;
+}
+
+.wp-highlights h4 {
+  font-size: 11px;
+  margin-bottom: 12px;
+}
+
+.wp-highlight-items {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.wp-highlight-items > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.wp-highlight-items span {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #e2e0dd;
+}
+
+.wp-highlight-items small {
+  font-size: 7px;
+}
+
+.wp-feed-filters {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.wp-feed-filters button {
+  background: #fafaf8;
+  border: none;
+  border-radius: 20px;
+  padding: 6px 8px;
+  font-size: 9px;
+  color: #353241;
+}
+
+.wp-feed-filters button.active {
+  background: #353241;
+  color: #ffffff;
+}
+
+.wp-feed-column h4 {
+  font-size: 11px;
+}
+
+.wp-feed-post {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wp-feed-post small {
+  color: #888888;
+  font-size: 8px;
+}
+
+.wp-feed-post p {
+  font-size: 10px;
+  line-height: 15px;
+}
+
+.wp-media-grid {
+  height: 188px;
+  display: grid;
+  grid-template-columns: 1.8fr 0.65fr 0.65fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 2px;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.wp-media-main {
+  grid-row: span 2;
+  min-height: 0;
+}
+
+.wp-media-placeholder {
+  width: 100%;
+  height: 100%;
+  background: #cecdc8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #777777;
+}
+
+.wp-media-placeholder:has(span) {
+  background: #555555;
+  color: #ffffff;
+  font-size: 14px;
+}
+
+.wp-media-grid-second {
+  grid-template-columns: 1.5fr 1fr;
+}
+
+.wp-event-card {
+  position: relative;
+  min-height: 154px;
+  padding: 12px;
+  border-radius: 12px;
+  color: #ffffff;
+  background: linear-gradient(
+    145deg,
+    var(--website-accent),
+    #171422
+  );
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.wp-event-label {
+  font-size: 7px;
+  letter-spacing: 0.4px;
+}
+
+.wp-event-content h3 {
+  font-size: 12px;
+  line-height: 16px;
+  margin-bottom: 10px;
+}
+
+.wp-event-content span {
+  display: inline-block;
+  padding: 6px 8px;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #353241;
+  font-size: 8px;
+}
+
+.wp-subscription-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+}
+
+.wp-subscription-heading h4 {
+  font-size: 11px;
+}
+
+.wp-subscription-heading small {
+  font-size: 8px;
+}
+
+.wp-membership-card {
+  padding: 12px;
+  background: #efeeeb;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.wp-membership-card h4 {
+  font-size: 10px;
+}
+
+.wp-price {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.wp-membership-card small {
+  font-size: 8px;
+  color: #777777;
+  font-weight: 400;
+}
+
+.wp-membership-card .wp-accent-button {
+  width: 100%;
+  margin-top: 4px;
+}
+
+@media (max-width: 600px) {
+  .wp-browser-viewport {
+    height: 520px;
+  }
+}
