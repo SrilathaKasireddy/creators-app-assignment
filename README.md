@@ -71,7 +71,7 @@ Authentication, OTP verification, payments, refunds
 and call functionality are simulated using mock data
 and client-side state.
 
-No backend integration is required for this assignment.
+
 
 ## Developer
 
